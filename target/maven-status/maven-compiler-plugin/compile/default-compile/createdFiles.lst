@@ -17,4 +17,5 @@ com\mycompany\proyectomusicareproductor\servicio\NavegacionService.class
 com\mycompany\proyectomusicareproductor\servicio\BibliotecaLocalService.class
 com\mycompany\proyectomusicareproductor\servicio\ImagenService.class
 com\mycompany\proyectomusicareproductor\servicio\ReproductorLocalService.class
+com\mycompany\proyectomusicareproductor\comboIdiomas.class
 com\mycompany\proyectomusicareproductor\Login.class

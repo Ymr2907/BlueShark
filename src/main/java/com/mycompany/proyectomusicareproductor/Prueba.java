@@ -157,7 +157,6 @@ private void reproducirCancionActual() {
         btnAnterior = new javax.swing.JToggleButton();
         btnPlayPause = new javax.swing.JToggleButton();
         btnSiguiente = new javax.swing.JToggleButton();
-        comboIdiomas = new javax.swing.JComboBox<>();
         lblFotoPortada = new javax.swing.JLabel();
         btnBuscar = new javax.swing.JButton();
         lblTitulo1 = new javax.swing.JLabel();
@@ -167,7 +166,6 @@ private void reproducirCancionActual() {
         txtListaArtistas = new javax.swing.JTextArea();
         jScrollPane3 = new javax.swing.JScrollPane();
         txtListaCanciones = new javax.swing.JTextArea();
-        jSlider1 = new javax.swing.JSlider();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -207,9 +205,6 @@ private void reproducirCancionActual() {
         btnSiguiente.addActionListener(this::btnSiguienteActionPerformed);
         jButtons.add(btnSiguiente);
 
-        comboIdiomas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Español", "English", "Punk", "Instrumental" }));
-        comboIdiomas.addActionListener(this::comboIdiomasActionPerformed);
-
         btnBuscar.setText("Buscar");
         btnBuscar.addActionListener(this::btnBuscarActionPerformed);
 
@@ -246,17 +241,11 @@ private void reproducirCancionActual() {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, JPrincipalLayout.createSequentialGroup()
                 .addGroup(JPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(JPrincipalLayout.createSequentialGroup()
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(JPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, JPrincipalLayout.createSequentialGroup()
-                                .addComponent(jSlider1, javax.swing.GroupLayout.PREFERRED_SIZE, 535, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(8, 8, 8))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, JPrincipalLayout.createSequentialGroup()
-                                .addComponent(txtCancion, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnBuscar)
-                                .addGap(97, 97, 97)
-                                .addComponent(comboIdiomas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addContainerGap(157, Short.MAX_VALUE)
+                        .addComponent(txtCancion, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnBuscar)
+                        .addGap(197, 197, 197))
                     .addGroup(JPrincipalLayout.createSequentialGroup()
                         .addGap(34, 34, 34)
                         .addComponent(lblFotoPortada, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -288,18 +277,15 @@ private void reproducirCancionActual() {
                         .addGroup(JPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(areaCanciones, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblArtista, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(18, 18, 18)
-                .addComponent(jSlider1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(JPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(JPrincipalLayout.createSequentialGroup()
-                        .addGap(113, 113, 113)
+                        .addGap(165, 165, 165)
                         .addComponent(jButtons, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(JPrincipalLayout.createSequentialGroup()
-                        .addGap(60, 60, 60)
+                        .addGap(112, 112, 112)
                         .addGroup(JPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(btnBuscar)
-                            .addComponent(txtCancion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(comboIdiomas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(txtCancion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap())
         );
 
@@ -389,47 +375,7 @@ private void reproducirCancionActual() {
 
     buscarCancion(cancion);
     }//GEN-LAST:event_btnBuscarActionPerformed
-
-    private void comboIdiomasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboIdiomasActionPerformed
-        // TODO add your handling code here:
-        cambiarIdioma();
-    }//GEN-LAST:event_comboIdiomasActionPerformed
-    private void cambiarIdioma() {
-
-    if (comboIdiomas.getSelectedItem() == null) {
-        return;
-    }
-
-    String seleccion = comboIdiomas.getSelectedItem().toString();
-
-    switch (seleccion) {
-
-        case "English":
-            btnPlayPause.setText(
-                estaReproduciendo ? "Pause" : "Play"
-            );
-            break;
-
-        case "Punk":
-            btnPlayPause.setText(
-                estaReproduciendo ? "¡RUIDO!" : "¡MÁS RUIDO!"
-            );
-            break;
-
-        case "Instrumental":
-            btnPlayPause.setText(
-                estaReproduciendo ? "♪ Sonando ♪" : "▶ Reproducir"
-            );
-            break;
-
-        default: // Español
-            btnPlayPause.setText(
-                estaReproduciendo ? "Pausa" : "Play"
-            );
-            break;
-    }
-}
-    /**
+        /**
      * @param args the command line arguments
      */
    public static void main(String args[]) {
@@ -450,11 +396,9 @@ private void reproducirCancionActual() {
     private javax.swing.JButton btnBuscar;
     private javax.swing.JToggleButton btnPlayPause;
     private javax.swing.JToggleButton btnSiguiente;
-    private javax.swing.JComboBox<String> comboIdiomas;
     private javax.swing.JPanel jButtons;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JSlider jSlider1;
     private javax.swing.JLabel lblArtista;
     private javax.swing.JLabel lblFotoPortada;
     private javax.swing.JLabel lblTitulo1;
